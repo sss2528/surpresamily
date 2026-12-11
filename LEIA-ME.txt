@@ -1,0 +1,36 @@
+NOSSA PEQUENA FAZENDA — guia rápido
+
+ABRIR E TESTAR
+1) Extraia o ZIP.
+2) Abra index.html no navegador.
+3) A senha atual está no CONFIG.password, dentro de index.html.
+
+MÚSICA
+1) Escolha um arquivo de áudio MP3.
+2) Coloque-o na mesma pasta de index.html.
+3) Renomeie para musica.mp3.
+4) Clique no botão “Ativar nossa música” no site. Ele também pausa a música.
+5) O navegador exige um clique para iniciar o áudio; isso é normal.
+
+IMAGEM DO MUNDO
+1) Escolha uma imagem horizontal (recomendo proporção 16:9), de preferência um cenário pixel art.
+2) Coloque-a na mesma pasta de index.html.
+3) Renomeie para mundo.png.
+4) O site detecta a imagem e a usa como cenário principal. Se o arquivo não existir, mantém o cenário pixel art padrão.
+
+ESTRUTURA DA PASTA
+index.html
+LEIA-ME.txt
+musica.mp3   (seu arquivo de música)
+mundo.png    (sua imagem de cenário)
+fotos/       (pasta opcional para fotografias)
+
+PERSONALIZAÇÃO AVANÇADA
+No início do script de index.html, edite CONFIG.musicFile e CONFIG.worldImage se quiser usar outros nomes de arquivo.
+Para adicionar fotos, edite CONFIG.photos seguindo o exemplo já descrito no código.
+
+QR CODES
+Depois de publicar o site, use o endereço público com ?presente=1 e ?presente=2 para gerar dois QR Codes diferentes.
+
+OBSERVAÇÃO DE PRIVACIDADE
+A senha desta versão é uma barreira recreativa no navegador, não proteção real. Não publique fotos íntimas ou informações sensíveis sem autenticação no servidor.
