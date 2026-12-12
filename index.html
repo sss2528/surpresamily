@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -5,177 +6,1004 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#254b38">
 <title>Não sei, amor — Nossa Pequena Fazenda</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap');
-:root{--forest:#254b38;--deep:#173527;--leaf:#5c995c;--cream:#fff3d7;--paper:#f6e8c7;--ink:#3c3427;--gold:#f4c96b;--pink:#ef9da8}
-*{box-sizing:border-box}
-body{margin:0;background:#172b25;color:var(--ink);font-family:Nunito,system-ui,sans-serif;min-height:100vh}
-button,input{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-.pixel{font-family:"Press Start 2P",monospace;line-height:1.8}
-.shell{width:min(1080px,94vw);margin:24px auto;background:#e8d5a9;border:8px solid #704b32;box-shadow:0 0 0 5px #2b2018,0 18px 50px #0008;padding:12px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--forest);color:#fff3d7;padding:13px 16px;border:4px solid #183426}
-.brand{font-size:clamp(10px,1.6vw,15px);margin:0}.tiny{font-size:10px;opacity:.85}
-.hero{position:relative;overflow:hidden;min-height:270px;background:linear-gradient(#86c9d5 0 54%,#b6d77c 54% 70%,#78a94e 70%);border:5px solid #704b32;margin-top:12px;display:flex;align-items:end;justify-content:center;background-position:center;background-size:cover}
-.hero.custom-world .landscape,.hero.custom-world .house,.hero.custom-world .garden,.hero.custom-world .path{display:none}
-.hero.custom-world{align-items:flex-start}
-.hero.custom-world .hero-title{background:#17352799;color:#fff3d7;padding:12px 8px;text-shadow:2px 2px #173527}
-.sun{position:absolute;top:30px;right:12%;width:54px;height:54px;background:#ffe38b;box-shadow:0 0 0 8px #ffe38b55}
-.cloud{position:absolute;top:50px;left:13%;font-size:42px;filter:drop-shadow(3px 3px #ffffff55)}
-.landscape{position:absolute;inset:0;pointer-events:none}
-.mountain{position:absolute;bottom:31%;width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:130px solid #719b77}
-.mountain.one{left:7%}.mountain.two{right:12%;transform:scale(.8);border-bottom-color:#638b70}
-.house{position:relative;z-index:2;margin-bottom:31px;width:180px;height:105px;background:#d7a66b;border:5px solid #704b32;box-shadow:inset 0 0 0 4px #f0cb91}
-.roof{position:absolute;left:-18px;top:-64px;width:0;height:0;border-left:98px solid transparent;border-right:98px solid transparent;border-bottom:70px solid #a94e45;filter:drop-shadow(0 -4px #704b32)}
-.door{position:absolute;bottom:0;left:69px;width:38px;height:65px;background:#855334;border:4px solid #573923}
-.window{position:absolute;top:20px;left:17px;width:32px;height:29px;background:#9bd7dc;border:4px solid #704b32;box-shadow:inset 12px 0 #eaf7d9}
-.window.right{left:auto;right:17px}
-.path{position:absolute;bottom:0;left:42%;width:16%;height:60px;background:#c69b65;clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
-.garden{position:absolute;bottom:10px;left:8%;font-size:25px;letter-spacing:8px}.garden.right{left:auto;right:6%}
-.hero-title{position:absolute;top:15px;left:0;right:0;text-align:center;color:#24472f;text-shadow:2px 2px #fff5c9;font-size:clamp(10px,1.5vw,14px);padding:0 12px}
-.intro{background:var(--cream);border:4px solid #a77a49;padding:18px;margin-top:12px;text-align:center}
-.intro p{margin:8px auto;max-width:680px;line-height:1.7}
-.status{display:inline-block;background:#e6c47e;border:2px solid #91683d;padding:6px 10px;font-size:12px;margin-top:5px}
-.map-title{text-align:center;margin:20px 0 12px;color:#4c3b27}
-.map{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.place{min-height:140px;border:4px solid #795333;background:#b7d486;box-shadow:inset 0 0 0 4px #d9e8a9;padding:12px 8px;color:#29432b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:.15s}
-.place:hover{transform:translateY(-3px);filter:brightness(1.05)}
-.place .emoji{font-size:38px;line-height:1.2}.place strong{font-size:12px}.place small{font-size:11px}
-.footer{text-align:center;padding:15px 5px 5px;font-size:11px;color:#5d4a31}
-.panel{position:fixed;inset:0;background:#101b16dd;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
-.panel-card{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--paper);border:7px solid #704b32;box-shadow:0 0 0 4px #1c291f;padding:20px;position:relative}
-.close{position:absolute;right:12px;top:12px;border:3px solid #704b32;background:#f5dba6;padding:4px 10px;font-weight:900}
-.panel h2{font-size:14px;color:#365b3e;padding-right:65px}
-.panel p{line-height:1.75}
-.paper-note{background:#fff8e8;border:2px dashed #bb9860;padding:15px;line-height:1.8}
-.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.photo-slot{background:#fff9e9;border:3px solid #b48a56;padding:8px;text-align:center;min-height:140px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.photo-slot img{width:100%;height:125px;object-fit:cover}
-.btn{background:#315c3e;color:#fff3d7;border:3px solid #183626;padding:10px 14px;font-weight:800}
-.btn.secondary{background:#e7c77f;color:#47351f;border-color:#9a7040}
-.field{width:100%;padding:12px;border:3px solid #9a7040;background:#fff9e9;margin:8px 0 12px}
-.login{position:fixed;inset:0;z-index:20;background:linear-gradient(#254b38dd,#142b20f2),repeating-linear-gradient(45deg,#244b37 0 12px,#2d593f 12px 24px);display:flex;align-items:center;justify-content:center;padding:18px}
-.login-card{width:min(440px,100%);background:#f7e8c6;border:8px solid #704b32;box-shadow:0 0 0 5px #18271e;padding:25px;text-align:center}
-.login-card h1{font-size:clamp(12px,3vw,17px);color:#315a3c}
-.login-card .big{font-size:54px;margin:12px}
-.error{color:#a33c38;font-weight:800;min-height:20px;font-size:12px}
-.hint{font-size:11px;opacity:.8;line-height:1.6}
-.musicbar{display:flex;justify-content:center;gap:8px;align-items:center;margin:12px auto 0;flex-wrap:wrap}
-a{color:#315c3e;font-weight:800}
-@media(max-width:600px){.shell{margin:10px auto;padding:7px;border-width:5px}.hero{min-height:225px}.house{transform:scale(.82);transform-origin:bottom}.map{grid-template-columns:repeat(2,1fr)}.place{min-height:125px}.place .emoji{font-size:32px}.topbar{padding:10px}.pixel{font-size:10px}}
+
+:root {
+--forest:#254b38;
+--deep:#173527;
+--leaf:#5c995c;
+--cream:#fff3d7;
+--paper:#f6e8c7;
+--ink:#3c3427;
+--gold:#f4c96b;
+--pink:#ef9da8;
+}
+
+* {box-sizing:border-box}
+
+body {
+margin:0;
+background:#172b25;
+color:var(--ink);
+font-family:Nunito,system-ui,sans-serif;
+min-height:100vh;
+}
+
+button,input {font:inherit}
+button {cursor:pointer}
+.hidden {display:none!important}
+
+.pixel {
+font-family:"Press Start 2P",monospace;
+line-height:1.8;
+}
+
+.shell {
+width:min(1080px,94vw);
+margin:24px auto;
+background:#e8d5a9;
+border:8px solid #704b32;
+box-shadow:0 0 0 5px #2b2018,0 18px 50px #0008;
+padding:12px;
+}
+
+.topbar {
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+background:var(--forest);
+color:#fff3d7;
+padding:13px 16px;
+border:4px solid #183426;
+}
+
+.brand {font-size:clamp(10px,1.6vw,15px);margin:0}
+.tiny {font-size:10px;opacity:.85}
+
+.hero {
+position:relative;
+overflow:hidden;
+min-height:270px;
+background:linear-gradient(#86c9d5 0 54%,#b6d77c 54% 70%,#78a94e 70%);
+border:5px solid #704b32;
+margin-top:12px;
+display:flex;
+align-items:end;
+justify-content:center;
+background-position:center;
+background-size:cover;
+}
+
+.hero.custom-world .landscape,
+.hero.custom-world .house,
+.hero.custom-world .garden,
+.hero.custom-world .path {display:none}
+
+.hero.custom-world {align-items:flex-start}
+
+.hero.custom-world .hero-title {
+background:#17352799;
+color:#fff3d7;
+padding:12px 8px;
+text-shadow:2px 2px #173527;
+}
+
+.sun {
+position:absolute;
+top:30px;
+right:12%;
+width:54px;
+height:54px;
+background:#ffe38b;
+box-shadow:0 0 0 8px #ffe38b55;
+}
+
+.cloud {
+position:absolute;
+top:50px;
+left:13%;
+font-size:42px;
+filter:drop-shadow(3px 3px #ffffff55);
+}
+
+.landscape {
+position:absolute;
+inset:0;
+pointer-events:none;
+}
+
+.mountain {
+position:absolute;
+bottom:31%;
+width:0;
+height:0;
+border-left:100px solid transparent;
+border-right:100px solid transparent;
+border-bottom:130px solid #719b77;
+}
+
+.mountain.one {left:7%}
+
+.mountain.two {
+right:12%;
+transform:scale(.8);
+border-bottom-color:#638b70;
+}
+
+.house {
+position:relative;
+z-index:2;
+margin-bottom:31px;
+width:180px;
+height:105px;
+background:#d7a66b;
+border:5px solid #704b32;
+box-shadow:inset 0 0 0 4px #f0cb91;
+}
+
+.roof {
+position:absolute;
+left:-18px;
+top:-64px;
+width:0;
+height:0;
+border-left:98px solid transparent;
+border-right:98px solid transparent;
+border-bottom:70px solid #a94e45;
+filter:drop-shadow(0 -4px #704b32);
+}
+
+.door {
+position:absolute;
+bottom:0;
+left:69px;
+width:38px;
+height:65px;
+background:#855334;
+border:4px solid #573923;
+}
+
+.window {
+position:absolute;
+top:20px;
+left:17px;
+width:32px;
+height:29px;
+background:#9bd7dc;
+border:4px solid #704b32;
+box-shadow:inset 12px 0 #eaf7d9;
+}
+
+.window.right {left:auto;right:17px}
+
+.path {
+position:absolute;
+bottom:0;
+left:42%;
+width:16%;
+height:60px;
+background:#c69b65;
+clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);
+}
+
+.garden {
+position:absolute;
+bottom:10px;
+left:8%;
+font-size:25px;
+letter-spacing:8px;
+}
+
+.garden.right {left:auto;right:6%}
+
+.hero-title {
+position:absolute;
+top:15px;
+left:0;
+right:0;
+text-align:center;
+color:#24472f;
+text-shadow:2px 2px #fff5c9;
+font-size:clamp(10px,1.5vw,14px);
+padding:0 12px;
+}
+
+.intro {
+background:var(--cream);
+border:4px solid #a77a49;
+padding:18px;
+margin-top:12px;
+text-align:center;
+}
+
+.intro p {
+margin:8px auto;
+max-width:680px;
+line-height:1.7;
+}
+
+.status {
+display:inline-block;
+background:#e6c47e;
+border:2px solid #91683d;
+padding:6px 10px;
+font-size:12px;
+margin-top:5px;
+}
+
+.map-title {
+text-align:center;
+margin:20px 0 12px;
+color:#4c3b27;
+}
+
+.map {
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.place {
+min-height:140px;
+border:4px solid #795333;
+background:#b7d486;
+box-shadow:inset 0 0 0 4px #d9e8a9;
+padding:12px 8px;
+color:#29432b;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:7px;
+transition:.15s;
+}
+
+.place:hover {
+transform:translateY(-3px);
+filter:brightness(1.05);
+}
+
+.place .emoji {font-size:38px;line-height:1.2}
+.place strong {font-size:12px}
+.place small {font-size:11px}
+
+.footer {
+text-align:center;
+padding:15px 5px 5px;
+font-size:11px;
+color:#5d4a31;
+}
+
+.panel {
+position:fixed;
+inset:0;
+background:#101b16dd;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:16px;
+z-index:10;
+}
+
+.panel-card {
+width:min(620px,100%);
+max-height:90vh;
+overflow:auto;
+background:var(--paper);
+border:7px solid #704b32;
+box-shadow:0 0 0 4px #1c291f;
+padding:20px;
+position:relative;
+}
+
+.close {
+position:absolute;
+right:12px;
+top:12px;
+border:3px solid #704b32;
+background:#f5dba6;
+padding:4px 10px;
+font-weight:900;
+}
+
+.panel h2 {
+font-size:14px;
+color:#365b3e;
+padding-right:65px;
+}
+
+.panel p {line-height:1.75}
+
+.paper-note {
+background:#fff8e8;
+border:2px dashed #bb9860;
+padding:15px;
+line-height:1.8;
+}
+
+.photo-grid {
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.btn {
+background:#315c3e;
+color:#fff3d7;
+border:3px solid #183626;
+padding:10px 14px;
+font-weight:800;
+}
+
+.btn.secondary {
+background:#e7c77f;
+color:#47351f;
+border-color:#9a7040;
+}
+
+.field {
+width:100%;
+padding:12px;
+border:3px solid #9a7040;
+background:#fff9e9;
+margin:8px 0 12px;
+}
+
+.login {
+position:fixed;
+inset:0;
+z-index:20;
+background:linear-gradient(#254b38dd,#142b20f2),repeating-linear-gradient(45deg,#244b37 0 12px,#2d593f 12px 24px);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:18px;
+}
+
+.login-card {
+width:min(440px,100%);
+background:#f7e8c6;
+border:8px solid #704b32;
+box-shadow:0 0 0 5px #18271e;
+padding:25px;
+text-align:center;
+}
+
+.login-card h1 {
+font-size:clamp(12px,3vw,17px);
+color:#315a3c;
+}
+
+.login-card .big {font-size:54px;margin:12px}
+
+.error {
+color:#a33c38;
+font-weight:800;
+min-height:20px;
+font-size:12px;
+}
+
+.hint {
+font-size:11px;
+opacity:.8;
+line-height:1.6;
+}
+
+.musicbar {
+display:flex;
+justify-content:center;
+gap:8px;
+align-items:center;
+margin:12px auto 0;
+flex-wrap:wrap;
+}
+
+.answer-list {
+display:grid;
+gap:8px;
+margin-top:14px;
+}
+
+.answer-list button {width:100%}
+
+.result {
+background:#fff8e8;
+border:2px dashed #bb9860;
+padding:14px;
+margin-top:14px;
+line-height:1.8;
+text-align:center;
+}
+
+@media(max-width:600px) {
+.shell {
+margin:10px auto;
+padding:7px;
+border-width:5px;
+}
+
+.hero {min-height:225px}
+
+.house {
+transform:scale(.82);
+transform-origin:bottom;
+}
+
+.map {grid-template-columns:repeat(2,1fr)}
+.place {min-height:125px}
+.place .emoji {font-size:32px}
+.topbar {padding:10px}
+.pixel {font-size:10px}
+}
 </style>
 </head>
+
 <body>
+
+<!-- LOGIN -->
+
 <div class="login" id="login">
-  <div class="login-card">
-    <div class="pixel tiny">UM CONVITE ESPECIAL</div>
-    <div class="big">🌻</div>
-    <h1 class="pixel">NÃO SEI, AMOR</h1>
-    <p>Você encontrou um lugar secreto. Só falta provar que é você para entrar.</p>
-    <label for="password" class="tiny">DIGITE A SENHA</label>
-    <input class="field" id="password" type="password" placeholder="Nossa senha especial..." autocomplete="off">
-    <button class="btn" id="enter">Entrar na fazenda ✨</button>
-    <div class="error" id="error"></div>
-    <p class="hint">Dica: a senha está relacionada a uma data muito importante para nós. 💚</p>
-  </div>
+<div class="login-card">
+
+<div class="pixel tiny">UM CONVITE ESPECIAL</div>
+<div class="big">🌻</div>
+
+<h1 class="pixel">NÃO SEI, AMOR</h1>
+
+<p>Você encontrou um lugar secreto. Só falta provar que é você para entrar.</p>
+
+<label for="password" class="tiny">DIGITE A SENHA</label>
+
+<input class="field" id="password" type="password"
+placeholder="Nossa senha especial..." autocomplete="off">
+
+<button class="btn" id="enter">Entrar na fazenda ✨</button>
+
+<div class="error" id="error"></div>
+
+<p class="hint">
+Dica: piada interna quando está errado! 💚
+</p>
+
 </div>
+</div>
+
+
+<!-- APLICAÇÃO -->
 
 <div class="shell hidden" id="app">
-  <div class="topbar">
-    <div class="pixel brand">🌱 NÃO SEI, AMOR</div>
-    <div class="tiny">DIÁRIO DA FAZENDA · DEZ/2026</div>
-  </div>
-  <section class="hero">
-    <div class="landscape"><div class="sun"></div><div class="cloud">☁️</div><div class="mountain one"></div><div class="mountain two"></div></div>
-    <div class="hero-title pixel">BEM-VINDA AO NOSSO PEQUENO MUNDO</div>
-    <div class="garden">🌷 🌼 🌻</div><div class="garden right">🌻 🌼 🌷</div>
-    <div class="house"><div class="roof"></div><div class="window"></div><div class="window right"></div><div class="door"></div></div>
-    <div class="path"></div>
-  </section>
-  <section class="intro">
-    <div class="pixel" style="font-size:11px;color:#315a3c">UM LUGAR SÓ NOSSO</div>
-    <p>Preparei esse cantinho para guardar algumas das minhas coisas favoritas: nossas histórias, nossas risadas e tudo aquilo que faz a gente ser a gente.</p>
-    <span class="status" id="giftStatus">🎁 Você está explorando o presente 1</span>
-    <div class="musicbar">
-      <button class="btn secondary" id="musicBtn">♫ Ativar nossa música</button>
-      <span class="tiny" id="musicText">A trilha sonora é opcional.</span>
-    </div>
-  </section>
-  <h2 class="pixel map-title">ESCOLHA PARA ONDE IR</h2>
-  <section class="map">
-    <button class="place" data-panel="letter"><span class="emoji">📮</span><strong>Caixa de correio</strong><small>Uma cartinha chegou</small></button>
-    <button class="place" data-panel="memories"><span class="emoji">📸</span><strong>Álbum de memórias</strong><small>Nossos momentos favoritos</small></button>
-    <button class="place" data-panel="timeline"><span class="emoji">🗓️</span><strong>Livro de aventuras</strong><small>Nossa linha do tempo</small></button>
-    <button class="place" data-panel="garden"><span class="emoji">🌷</span><strong>Jardim especial</strong><small>Coisas que amo em você</small></button>
-    <button class="place" data-panel="quiz"><span class="emoji">🎮</span><strong>Desafio do casal</strong><small>Será que você sabe?</small></button>
-    <button class="place" data-panel="treasure"><span class="emoji">🧰</span><strong>Baú misterioso</strong><small>Um último tesouro</small></button>
-  </section>
-  <div class="footer">Feito à mão, com carinho e alguns pixels. <span>♥</span></div>
+
+<div class="topbar">
+<div class="pixel brand">🌱 NÃO SEI, AMOR</div>
+<div class="tiny">DIÁRIO DA FAZENDA · DEZ/2026</div>
 </div>
 
-<div class="panel hidden" id="panel"><div class="panel-card"><button class="close" id="close">✕</button><div id="panelContent"></div></div></div>
+
+<!-- CENÁRIO ORIGINAL -->
+
+<section class="hero">
+
+<div class="landscape">
+<div class="sun"></div>
+<div class="cloud">☁️</div>
+<div class="mountain one"></div>
+<div class="mountain two"></div>
+</div>
+
+<div class="hero-title pixel">
+BEM-VINDA AO NOSSO PEQUENO MUNDO
+</div>
+
+<div class="garden">🌷 🌼 🌻</div>
+<div class="garden right">🌻 🌼 🌷</div>
+
+<div class="house">
+<div class="roof"></div>
+<div class="window"></div>
+<div class="window right"></div>
+<div class="door"></div>
+</div>
+
+<div class="path"></div>
+
+</section>
+
+
+<!-- INTRODUÇÃO ORIGINAL -->
+
+<section class="intro">
+
+<div class="pixel" style="font-size:11px;color:#315a3c">
+UM LUGAR SÓ NOSSO
+</div>
+
+<p>
+Preparei esse cantinho para guardar algumas das minhas coisas favoritas:
+nossas histórias, nossas risadas e tudo aquilo que faz a gente ser a gente.
+</p>
+
+<span class="status" id="giftStatus">
+💚 Um lugar especial para nós
+</span>
+
+<div class="musicbar">
+<button class="btn secondary" id="musicBtn">
+♫ Ativar nossa música
+</button>
+<span class="tiny" id="musicText">
+A trilha sonora é opcional.
+</span>
+</div>
+
+</section>
+
+
+<!-- MENU -->
+
+<h2 class="pixel map-title">ESCOLHA PARA ONDE IR</h2>
+
+<section class="map">
+
+<button class="place" data-panel="letter">
+<span class="emoji">📮</span>
+<strong>Caixa de correio</strong>
+<small>Uma cartinha chegou</small>
+</button>
+
+<button class="place" data-panel="garden">
+<span class="emoji">🌷</span>
+<strong>Jardim especial</strong>
+<small>Coisas que amo em você</small>
+</button>
+
+<button class="place" data-panel="quiz">
+<span class="emoji">🎮</span>
+<strong>Quiz de casal</strong>
+<small>Será que você sabe?</small>
+</button>
+
+<button class="place" data-panel="keyword">
+<span class="emoji">🔐</span>
+<strong>Palavra-Chave</strong>
+<small>Dois presentes misteriosos</small>
+</button>
+
+</section>
+
+<div class="footer">
+Feito com carinho e alguns pixels. ♥
+</div>
+
+</div>
+
+
+<!-- PAINEL -->
+
+<div class="panel hidden" id="panel">
+<div class="panel-card">
+<button class="close" id="close">✕</button>
+<div id="panelContent"></div>
+</div>
+</div>
+
+
 <script>
-/* PERSONALIZAÇÃO: altere estes campos quando separar fotos, datas e playlist. */
+
+/* PERSONALIZAÇÃO */
+
 const CONFIG = {
-  password: "RESPOSTA ERRADA PORRA",
-  playlistUrl: "", // Opcional: link de playlist externa (Spotify/YouTube)
-  musicFile: "musica.mp3", // Coloque o arquivo MP3 ao lado de index.html
-  worldImage: "mundo.png", // Coloque a imagem do cenário ao lado de index.html
-  letter: "Meu amor,\\n\\nEu queria te dar algo que não fosse só mais um presente. Queria criar um lugar onde algumas das nossas lembranças pudessem morar. Obrigado por fazer parte dos meus dias, pelas risadas, pelos momentos bobos e por tudo que ainda vamos viver.\\n\\nQue a gente continue construindo nossa própria fazenda, um dia de cada vez. Feliz Natal. Eu amo você. 💚",
-  reasons: ["Seu jeito de me fazer sorrir.", "As pequenas coisas que só a gente entende.", "As memórias que construímos juntos.", "O jeito único que você deixa meus dias mais especiais.", "Porque, entre tantos lugares, meu favorito é ao seu lado."],
-  timeline: [
-    {date:"O começo", text:"O capítulo em que nossa história começou. (Coloque aqui a data e como tudo aconteceu.)"},
-    {date:"Uma memória favorita", text:"Um dia que merece ficar guardado para sempre. (Adicione aqui o momento.)"},
-    {date:"Hoje", text:"Ainda estamos escrevendo essa história — e essa é minha parte favorita."}
-  ],
-  photos: [] // Exemplo: {src:"fotos/foto1.jpg", caption:"Nosso dia favorito"}
+
+password: "RESPOSTA ERRADA PORRA",
+
+playlistUrl: "",
+
+musicFile: "musica.mp3",
+
+worldImage: "mundo.png",
+
+letter: "Meu amor,\n\nEu queria te dar algo que não fosse só mais um presente, eu queria te dar o MUNDO... mas como não posso, tó meu presente kakaka. Obrigado por fazer parte dos meus dias meu amor, pelas risadas, pelos momentos bobos e por tudo que ainda vamos viver.\n\nQue a gente continue construindo nosso próprio mindinho.
+Feliz Natal. Eu te amo, paixão. 💚",
+
+reasons: [
+"Seu jeito de me fazer sorrir.",
+"As pequenas coisas que só a gente entende.",
+"As memórias que construímos juntos.",
+"O jeito único que você deixa meus dias mais especiais.",
+"Poder dizer que te amo cada vez mais, todos os dias"
+]
+
 };
-const params = new URLSearchParams(location.search);
-const gift = params.get("presente") === "2" ? "2" : "1";
-document.getElementById("giftStatus").textContent = gift === "2" ? "🎁 Você desbloqueou o presente 2" : "🎁 Você está explorando o presente 1";
-const login = document.getElementById("login"), app = document.getElementById("app"), pass = document.getElementById("password"), error = document.getElementById("error");
-function enter(){if(pass.value.trim().toLocaleLowerCase("pt-BR") === CONFIG.password.toLocaleLowerCase("pt-BR")){login.classList.add("hidden");app.classList.remove("hidden");error.textContent="";}else{error.textContent="KKKKKK NÃO É POSSÍVEL QUE VOCÊ ERROU. TENTA DE NOVO, MEU AMOR. 💚";}}
-document.getElementById("enter").addEventListener("click",enter);
-pass.addEventListener("keydown",e=>{if(e.key==="Enter")enter();});
-const panel=document.getElementById("panel"), content=document.getElementById("panelContent");
-function show(title,body){content.innerHTML=`<h2 class="pixel">${title}</h2>${body}`;panel.classList.remove("hidden");}
-document.getElementById("close").onclick=()=>panel.classList.add("hidden");
-panel.addEventListener("click",e=>{if(e.target===panel)panel.classList.add("hidden")});
-document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.panel)));
-function openPanel(which){
- if(which==="letter")show("📮 UMA CARTA PARA VOCÊ",`<div class="paper-note">${CONFIG.letter.replaceAll("\\n","<br>")}</div>`);
- if(which==="memories"){
-  let items=CONFIG.photos.length?CONFIG.photos.map(p=>`<div class="photo-slot"><img src="${p.src}" alt="${p.caption}"><b>${p.caption}</b></div>`).join(""):`<div class="photo-slot">📷<b>Nosso primeiro espaço de memória</b><small>Adicione suas fotos na pasta fotos e configure o arquivo CONFIG.</small></div><div class="photo-slot">💚<b>Mais lembranças em breve</b><small>Uma foto, uma legenda e uma história.</small></div>`;
-  show("📸 NOSSO ÁLBUM",`<p>Alguns momentos merecem ser revisitados quantas vezes a gente quiser.</p><div class="photo-grid">${items}</div>`);
- }
- if(which==="timeline")show("🗓️ NOSSO LIVRO DE AVENTURAS",CONFIG.timeline.map((x,i)=>`<div class="paper-note" style="margin:10px 0"><b>⭐ ${x.date}</b><p>${x.text}</p></div>`).join(""));
- if(which==="garden")show("🌷 FLORES PARA VOCÊ",`<p>Se cada coisa que eu amo em você fosse uma flor, esse jardim não teria fim.</p>${CONFIG.reasons.map((r,i)=>`<div class="paper-note" style="margin:8px 0">🌼 ${r}</div>`).join("")}`);
- if(which==="quiz")show("🎮 DESAFIO DO CASAL",`<p>Uma perguntinha para testar seus conhecimentos sobre nós!</p><b>Qual é a minha parte favorita de estar com você?</b><div style="display:grid;gap:8px;margin-top:14px"><button class="btn secondary answer">As comidas que a gente divide 🍓</button><button class="btn secondary answer">As nossas conversas e risadas 💚</button><button class="btn secondary answer">Poder dizer que tenho a namorada mais incrível 🌻</button></div><p id="quizResult"></p>`);
- if(which==="treasure")show("🧰 O MAIOR TESOURO",`<div class="paper-note" style="text-align:center"><div style="font-size:48px">💚</div><p>Você chegou até aqui! Mas o maior tesouro dessa fazenda nunca foi uma coisa que eu pudesse guardar em um baú.</p><p><b>É ter você para dividir a vida, os planos, as aventuras e até os dias comuns.</b></p><p>Feliz Natal, meu amor. Que venham muitos outros capítulos da nossa história. ❤️</p></div>`);
- content.querySelectorAll(".answer").forEach(btn=>btn.addEventListener("click",()=>{content.querySelector("#quizResult").textContent="Resposta registrada! A resposta certa é: todas elas. O melhor é viver tudo isso com você. 💚";}));
+
+
+/* LOGIN */
+
+const login = document.getElementById("login");
+const app = document.getElementById("app");
+const pass = document.getElementById("password");
+const error = document.getElementById("error");
+
+function enter() {
+
+if (
+pass.value.trim().toLocaleLowerCase("pt-BR") ===
+CONFIG.password.toLocaleLowerCase("pt-BR")
+) {
+
+login.classList.add("hidden");
+app.classList.remove("hidden");
+error.textContent = "";
+
+} else {
+
+error.textContent =
+"RESPOSTA ERRADA PORRA !!!";
+
 }
-// Carrega o cenário personalizado se o arquivo mundo.png estiver na pasta do site.
+
+}
+
+document.getElementById("enter").addEventListener("click", enter);
+
+pass.addEventListener("keydown", e => {
+if (e.key === "Enter") enter();
+});
+
+
+/* PAINÉIS */
+
+const panel = document.getElementById("panel");
+const content = document.getElementById("panelContent");
+
+function show(title, body) {
+
+content.innerHTML = `<h2 class="pixel">${title}</h2>${body}`;
+
+panel.classList.remove("hidden");
+
+}
+
+document.getElementById("close").onclick = () => {
+panel.classList.add("hidden");
+};
+
+panel.addEventListener("click", e => {
+if (e.target === panel) panel.classList.add("hidden");
+});
+
+document.querySelectorAll("[data-panel]").forEach(button => {
+
+button.addEventListener("click", () => {
+openPanel(button.dataset.panel);
+});
+
+});
+
+
+/* CAIXA DE CORREIO */
+
+function openLetter() {
+
+show(
+"📮 UMA CARTA PARA VOCÊ",
+
+`<div class="paper-note">${CONFIG.letter.replaceAll("\n","<br>")}</div>`
+);
+
+}
+
+
+/* JARDIM ESPECIAL */
+
+function openGarden() {
+
+show(
+"🌷 FLORES PARA VOCÊ",
+
+`
+<p>
+Se cada coisa que eu amo em você fosse uma flor,
+esse jardim não teria fim.
+</p>
+
+${CONFIG.reasons.map(reason => `
+<div class="paper-note" style="margin:8px 0">
+🌼 ${reason}
+</div>
+`).join("")}
+`
+);
+
+}
+
+
+/* QUIZ DE CASAL */
+
+function openQuiz() {
+
+show(
+"🎮 DESAFIO DO CASAL",
+
+`
+<p>Uma perguntinha para testar seus conhecimentos sobre nós!</p>
+
+<b>Qual é a minha parte favorita de estar com você?</b>
+
+<div class="answer-list">
+
+<button class="btn secondary answer">
+As comidas que a gente divide 🍓
+</button>
+
+<button class="btn secondary answer">
+As nossas conversas e risadas 💚
+</button>
+
+<button class="btn secondary answer">
+Poder dizer que tenho a namorada mais incrível 🌻
+</button>
+
+</div>
+
+<p id="quizResult"></p>
+`
+);
+
+content.querySelectorAll(".answer").forEach(button => {
+
+button.addEventListener("click", () => {
+
+content.querySelector("#quizResult").innerHTML = `
+<div class="result">
+Resposta registrada! 💚<br><br>
+A resposta certa é: todas elas.
+O melhor é viver tudo isso com você.
+</div>
+`;
+
+});
+
+});
+
+}
+
+
+/* PALAVRA-CHAVE */
+
+function openKeyword() {
+
+show(
+"🔐 PALAVRA-CHAVE",
+
+`
+<p>
+Existem dois presentes esperando por você...
+</p>
+
+<p>
+Mas, antes de abrir cada um, você precisará descobrir
+a palavra-chave correta!
+</p>
+
+<div class="answer-list">
+
+<button class="btn" id="present1">
+🎁 Presente 1
+</button>
+
+<button class="btn" id="present2">
+🎁 Presente 2
+</button>
+
+</div>
+
+<p style="text-align:center;font-size:12px">
+Escolha um presente para descobrir seu segredo. 💚
+</p>
+`
+);
+
+content.querySelector("#present1").addEventListener("click", () => {
+openPresent(1);
+});
+
+content.querySelector("#present2").addEventListener("click", () => {
+openPresent(2);
+});
+
+}
+
+
+/* CONFIGURAÇÃO DAS PERGUNTAS */
+
+const PRESENTS = {
+
+1: {
+question: "Qual é o objeto utilizado para costurar tecidos?",
+correct: "agulhas",
+options: [
+"tesouras",
+"agulhas",
+"botões",
+"alfinetes"
+]
+},
+
+2: {
+question: "Como são chamadas as criaturas mitológicas metade mulher e metade peixe?",
+correct: "sereias",
+options: [
+"fadas",
+"sereias",
+"ninfas",
+"elfas"
+]
+}
+
+};
+
+
+/* ABERTURA DOS PRESENTES */
+
+function openPresent(number) {
+
+const present = PRESENTS[number];
+
+show(
+`🎁 PRESENTE ${number}`,
+
+`
+<p>
+Para desbloquear este presente, você precisa acertar a palavra-chave!
+</p>
+
+<div class="paper-note">
+<b>${present.question}</b>
+</div>
+
+<div class="answer-list">
+
+${present.options.map(option => `
+<button class="btn secondary keyword-answer"
+data-answer="${option}">
+${option}
+</button>
+`).join("")}
+
+</div>
+
+<div id="keywordResult"></div>
+`
+);
+
+content.querySelectorAll(".keyword-answer").forEach(button => {
+
+button.addEventListener("click", () => {
+
+const answer = button.dataset.answer;
+const result = content.querySelector("#keywordResult");
+
+if (answer === present.correct) {
+
+result.innerHTML = `
+<div class="result">
+🌟 VOCÊ ACERTOU! 🌟<br><br>
+A palavra-chave está correta!<br>
+Você desbloqueou o Presente ${number}! 💚
+</div>
+
+<button class="btn" id="backKeyword"
+style="width:100%;margin-top:12px">
+Voltar aos presentes
+</button>
+`;
+
+content.querySelector("#backKeyword").addEventListener("click", () => {
+openKeyword();
+});
+
+} else {
+
+result.innerHTML = `
+<div class="result" style="color:#a33c38">
+Ops! Essa não é a palavra certa. 😂<br><br>
+Tenta mais uma vez, meu amor! 💚
+</div>
+`;
+
+}
+
+});
+
+});
+
+}
+
+
+/* NAVEGAÇÃO */
+
+function openPanel(which) {
+
+if (which === "letter") openLetter();
+
+if (which === "garden") openGarden();
+
+if (which === "quiz") openQuiz();
+
+if (which === "keyword") openKeyword();
+
+}
+
+
+/* IMAGEM DO MUNDO ORIGINAL */
+
 const hero = document.querySelector(".hero");
+
 const worldProbe = new Image();
-worldProbe.onload = () => { hero.style.backgroundImage = `linear-gradient(#17352722,#17352722), url("${CONFIG.worldImage}")`; hero.classList.add("custom-world"); };
-worldProbe.onerror = () => console.info("Imagem mundo.png não encontrada; usando cenário pixel art padrão.");
+
+worldProbe.onload = () => {
+
+hero.style.backgroundImage =
+`linear-gradient(#17352722,#17352722), url("${CONFIG.worldImage}")`;
+
+hero.classList.add("custom-world");
+
+};
+
+worldProbe.onerror = () => {
+console.info("Imagem mundo.png não encontrada; usando cenário pixel art padrão.");
+};
+
 worldProbe.src = CONFIG.worldImage;
 
-// Música: o navegador só começa a tocar depois que a pessoa aperta o botão.
+
+/* MÚSICA ORIGINAL */
+
 const music = new Audio(CONFIG.musicFile);
+
 music.loop = true;
 music.volume = 0.35;
+
 let musicPlaying = false;
-document.getElementById("musicBtn").addEventListener("click", async ()=>{
- const btn = document.getElementById("musicBtn");
- const label = document.getElementById("musicText");
- if (!musicPlaying) {
-   try { await music.play(); musicPlaying = true; btn.textContent = "Ⅱ Pausar música"; label.textContent = "Nossa trilha sonora está tocando. 🎵"; }
-   catch(e) { label.textContent = "Não encontrei musica.mp3. Coloque um MP3 na pasta do site."; }
- } else { music.pause(); musicPlaying = false; btn.textContent = "♫ Tocar nossa música"; label.textContent = "Música pausada."; }
+
+document.getElementById("musicBtn").addEventListener("click", async () => {
+
+const btn = document.getElementById("musicBtn");
+const label = document.getElementById("musicText");
+
+if (!musicPlaying) {
+
+try {
+
+await music.play();
+
+musicPlaying = true;
+
+btn.textContent = "Ⅱ Pausar música";
+label.textContent = "Nossa trilha sonora está tocando. 🎵";
+
+} catch(e) {
+
+label.textContent =
+"Não encontrei musica.mp3. Coloque um MP3 na pasta do site.";
+
+}
+
+} else {
+
+music.pause();
+musicPlaying = false;
+
+btn.textContent = "♫ Tocar nossa música";
+label.textContent = "Música pausada.";
+
+}
+
 });
 
 </script>
+
 </body>
 </html>
